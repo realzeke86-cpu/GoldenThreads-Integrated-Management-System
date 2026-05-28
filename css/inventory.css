@@ -1,0 +1,188 @@
+/* ==========================================================
+   inventory.css
+   GoldenThreads IMS – Inventory management module
+   Modal/form/button base styles defined in components.css
+   ========================================================== */
+
+/* ==========================================
+   FILTER SECTION
+   ========================================== */
+.filter-section {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-box { flex: 1; min-width: 250px; }
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-light);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus { outline: none; border-color: var(--gold-primary); }
+
+.filter-controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+
+.filter-select {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-light);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background: var(--white);
+    cursor: pointer;
+    color: var(--navy-dark);
+}
+
+.filter-select:focus { outline: none; border-color: var(--gold-primary); }
+
+/* ==========================================
+   TABLE CONTAINER (inventory-specific override for horizontal scroll)
+   ========================================== */
+.inv-table-container {
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    overflow-x: auto;
+}
+
+.data-table { min-width: 900px; }
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+.empty-state { text-align: center; }
+
+.empty-message {
+    padding: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+
+.empty-icon { font-size: 3rem; opacity: 0.3; }
+.empty-message p { color: var(--text-muted); font-size: 1rem; }
+
+/* ==========================================
+   ITEM DETAILS VIEW
+   ========================================== */
+.item-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.detail-section {
+    background: var(--cream);
+    padding: 1.5rem; border-radius: 8px;
+    border: 1px solid var(--border-light);
+}
+
+.detail-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--navy-dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gold-primary);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-label { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
+.detail-value { font-weight: 500; color: var(--navy-dark); text-align: right; }
+
+/* ==========================================
+   INVENTORY HISTORY MODAL
+   ========================================== */
+.inv-history-modal-inner { width: 100%; box-sizing: border-box; padding: 1rem; }
+
+.inv-history-filters {
+    display: flex; gap: 8px; margin-bottom: 14px;
+    flex-wrap: wrap; align-items: center;
+}
+
+.inv-history-filters select,
+.inv-history-filters input[type="date"] {
+    flex: 1 1 140px; min-width: 120px; max-width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border-light); border-radius: 8px;
+    font-size: 12px; font-family: inherit;
+    color: var(--text-dark); box-sizing: border-box;
+}
+
+/* Scrollable table – vertical only, no horizontal scroll */
+.inv-history-table-wrap {
+    width: 100%;
+    overflow-x: hidden; overflow-y: auto;
+    max-height: 450px;
+    border-radius: 8px; border: 1px solid var(--border-light);
+}
+
+.inv-history-table-wrap table {
+    width: 100%; table-layout: fixed;
+    border-collapse: collapse; font-size: 12px;
+}
+
+/* Column widths */
+.inv-history-table-wrap colgroup col:nth-child(1) { width: 13%; }
+.inv-history-table-wrap colgroup col:nth-child(2) { width: 18%; }
+.inv-history-table-wrap colgroup col:nth-child(3) { width: 13%; }
+.inv-history-table-wrap colgroup col:nth-child(4) { width: 11%; }
+.inv-history-table-wrap colgroup col:nth-child(5) { width: 10%; }
+.inv-history-table-wrap colgroup col:nth-child(6) { width: 22%; }
+.inv-history-table-wrap colgroup col:nth-child(7) { width: 13%; }
+
+.inv-history-table-wrap th,
+.inv-history-table-wrap td {
+    padding: 8px 10px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.inv-history-table-wrap th {
+    font-size: 10px; font-weight: 700;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+    background: var(--white); position: sticky; top: 0; z-index: 1;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.inv-history-table-wrap td {
+    font-size: 11px; color: var(--text-dark);
+    border-bottom: 1px solid var(--cream);
+}
+
+/* Notes column can wrap */
+.inv-history-table-wrap td:nth-child(6) { white-space: normal; word-break: break-word; }
+
+.inv-hist-type-badge {
+    display: inline-block; padding: 2px 6px;
+    border-radius: 4px; font-size: 10px; font-weight: 700; white-space: nowrap;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 768px) {
+    .filter-section { flex-direction: column; }
+    .filter-controls { width: 100%; flex-direction: column; }
+    .filter-select { width: 100%; }
+    .item-details-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .content-area { padding: 1rem; }
+    .stats-grid { grid-template-columns: 1fr; }
+}

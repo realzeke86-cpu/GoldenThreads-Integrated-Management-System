@@ -1,0 +1,246 @@
+/* ==========================================================
+   billing.css
+   GoldenThreads IMS – Billing & Payment module styles
+   Variables defined in base.css
+   ========================================================== */
+
+/* ==========================================
+   BILLING STAT CARDS
+   ========================================== */
+.bp-stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(26,35,50,0.07);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.bp-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26,35,50,0.11);
+}
+.bp-stat-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   FILTER TABS
+   ========================================== */
+.bp-filter-tab {
+    padding: 8px 18px;
+    border: none;
+    background: transparent;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+}
+.bp-filter-tab.active { background: var(--gold-primary); color: var(--white); font-weight: 600; }
+.bp-filter-tab:hover:not(.active) { background: var(--cream); color: var(--navy-dark); }
+
+/* ==========================================
+   BILLING TABLE
+   ========================================== */
+.bp-table th {
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 11px; font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.6px;
+    background: #FAFAF9;
+    border-bottom: 1.5px solid var(--border-light);
+    white-space: nowrap;
+    font-family: var(--font-body);
+}
+.bp-table td {
+    padding: 16px;
+    font-size: 13.5px;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+    font-family: var(--font-body);
+}
+.bp-table tbody tr { transition: background 0.15s; cursor: pointer; }
+.bp-table tbody tr:hover { background: var(--cream); }
+.bp-table tbody tr:last-child td { border-bottom: none; }
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+.bp-jo-badge {
+    display: inline-block;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600;
+    background: #EFF6FF; color: #2563EB;
+    letter-spacing: 0.3px;
+}
+.bp-status-paid    { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #DCFCE7; color: #16A34A; }
+.bp-status-unpaid  { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #FEE2E2; color: #DC2626; }
+.bp-status-partial { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #FEF9C3; color: #B45309; }
+
+/* ==========================================
+   DETAIL VIEW
+   ========================================== */
+.bp-detail-header {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(26,35,50,0.07);
+    margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+}
+.bp-back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    background: var(--white); border: 1.5px solid var(--border-light);
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    color: var(--text-dark); cursor: pointer; transition: all 0.2s;
+    font-family: var(--font-body);
+}
+.bp-back-btn:hover { border-color: var(--gold-primary); color: var(--gold-primary); }
+
+.bp-save-btn {
+    padding: 9px 20px; background: var(--gold-primary); color: var(--white);
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(212,175,55,0.35);
+    font-family: var(--font-body);
+}
+.bp-save-btn:hover { background: var(--gold-dark); }
+
+.bp-record-btn {
+    padding: 9px 20px; background: var(--white); color: var(--text-dark);
+    border: 1.5px solid var(--border-light); border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    font-family: var(--font-body);
+}
+.bp-record-btn:hover { border-color: var(--gold-primary); color: var(--gold-primary); }
+
+/* Invoice card */
+.bp-invoice-card { background: var(--white); border-radius: 12px; box-shadow: 0 2px 8px rgba(26,35,50,0.07); overflow: hidden; }
+.bp-inv-tab {
+    padding: 14px 20px; border: none; background: transparent;
+    font-size: 14px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; border-bottom: 3px solid transparent;
+    transition: all 0.2s; font-family: var(--font-body);
+}
+.bp-inv-tab.active { color: var(--gold-primary); border-bottom-color: var(--gold-primary); font-weight: 600; }
+.bp-cost-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border-bottom: 1px solid var(--border-light); font-size: 14px;
+}
+.bp-cost-row:last-child { border-bottom: none; }
+.bp-cost-label  { color: var(--text-dark); }
+.bp-cost-amount { color: var(--navy-dark); font-weight: 600; }
+.bp-locked-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; background: #FEF3C7; color: #92400E;
+    border-radius: 4px; font-size: 11px; font-weight: 600;
+}
+.bp-total-row {
+    background: var(--navy-dark); padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.bp-summary-tiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 12px; }
+.bp-summary-tile { padding: 16px; border-radius: 8px; text-align: left; }
+
+/* ==========================================
+   PAYMENT VIEW
+   ========================================== */
+.bp-pay-stat {
+    background: var(--white); border-radius: 12px;
+    padding: 24px; box-shadow: 0 2px 8px rgba(26,35,50,0.07);
+}
+.bp-progress-bar { height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden; margin: 12px 0 4px; }
+.bp-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-primary), #F59E0B); border-radius: 4px; transition: width 0.4s; }
+.bp-payment-form, .bp-pay-history {
+    background: var(--white); border-radius: 12px;
+    padding: 24px; box-shadow: 0 2px 8px rgba(26,35,50,0.07);
+}
+.bp-pay-entry { background: var(--white); border: 1.5px solid var(--border-light); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+.bp-pay-entry:last-child { margin-bottom: 0; }
+
+.bp-pay-full-btn {
+    padding: 10px 20px; background: var(--white); color: var(--text-dark);
+    border: 1.5px solid var(--border-light); border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; font-family: var(--font-body);
+}
+.bp-pay-full-btn:hover { border-color: var(--gold-primary); }
+
+.bp-pay-submit-btn {
+    padding: 10px 20px; background: var(--gold-primary); color: var(--white);
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 2px 8px rgba(212,175,55,0.35); font-family: var(--font-body);
+}
+.bp-pay-submit-btn:hover { background: var(--gold-dark); }
+
+/* ==========================================
+   RECEIPT MODAL
+   ========================================== */
+.bp-receipt-modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5); z-index: 3000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.bp-receipt-modal {
+    background: var(--white); border-radius: 16px;
+    width: 100%; max-width: 440px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    overflow: hidden; animation: slideUp 0.3s ease-out;
+}
+.bp-receipt-header { background: var(--gold-primary); padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+.bp-receipt-body { padding: 28px 32px; }
+.bp-receipt-amount { background: var(--cream); border-radius: 10px; padding: 20px; text-align: center; margin: 20px 0; }
+.bp-editable-input {
+    border: 2px solid var(--gold-primary); border-radius: 6px;
+    padding: 6px 10px; font-size: 14px; font-family: var(--font-body);
+    width: 110px; text-align: right; outline: none;
+}
+
+.bp-btn-view {
+    padding: 7px 16px; background: var(--white); color: var(--text-dark);
+    border: 1.5px solid var(--border-light); border-radius: 6px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; font-family: var(--font-body);
+}
+.bp-btn-view:hover { border-color: var(--text-muted); background: var(--cream); }
+
+.bp-btn-invoice {
+    padding: 7px 16px; background: var(--gold-primary); color: var(--white);
+    border: none; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: var(--font-body);
+}
+.bp-btn-invoice:hover { background: var(--gold-dark); }
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+@keyframes slideUp { from{ opacity: 0; transform: translateY(20px); } to{ opacity: 1; transform: translateY(0); } }
+@keyframes fadeInTab { from{ opacity: 0; } to{ opacity: 1; } }
+
+/* ==========================================
+   SCROLLBAR
+   ========================================== */
+.content-area::-webkit-scrollbar { width: 6px; }
+.content-area::-webkit-scrollbar-track { background: var(--cream); }
+.content-area::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.4); border-radius: 4px; }
+.content-area::-webkit-scrollbar-thumb:hover { background: var(--gold-primary); }
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    .bp-summary-tiles { grid-template-columns: 1fr; }
+    .bp-table { font-size: 12px; }
+    .bp-table th, .bp-table td { padding: 10px; }
+}

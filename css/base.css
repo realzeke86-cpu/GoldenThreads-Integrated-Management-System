@@ -1,0 +1,142 @@
+/* ==========================================================
+   base.css
+   GoldenThreads IMS – CSS variables, reset, scrollbars, single-page structure
+   ========================================================== */
+
+/* ==========================================
+   CSS VARIABLES
+   ========================================== */
+:root {
+  /* Gold palette */
+  --gold:           #D4AF37;
+  --gold-l:         #F0D060;
+  --gold-d:         #B8941E;
+  --gold-xs:        rgba(212,175,55,0.08);
+  --gold-sm:        rgba(212,175,55,0.15);
+  --gold-primary:   #D4AF37;
+  --gold-light:     #F4E4B7;
+  --gold-dark:      #B8941E;
+
+  /* Navy / dark palette (used by overview + login + sidebar) */
+  --navy:           #1A2332;
+  --navy-m:         #2C3E50;
+  --navy-dark:      #1A2332;
+  --navy-medium:    #2C3E50;
+  --charcoal:       #34495E;
+  --dark-bg:        #0F1720;
+  --dark-card:      #1A2332;
+  --dark-card2:     #1E2A3A;
+  --dark-line:      rgba(255,255,255,0.08);
+
+  /* Light / app palette */
+  --cream:          #F8F6F1;
+  --white:          #FFFFFF;
+  --text-light:     #ECF0F1;
+  --text-mid:       rgba(236,240,241,0.65);
+  --text-muted:     #95A5A6;
+  --text-dark:      #2C3E50;
+
+  /* Semantic colours */
+  --error:          #E74C3C;
+  --error-red:      #E74C3C;
+  --success:        #27AE60;
+  --success-green:  #27AE60;
+  --warning:        #F39C12;
+  --danger:         #E74C3C;
+  --info:           #2980B9;
+
+  /* Borders – use solid light-gray for main app (cream/white bg), not transparent white */
+  --border:         #E5E7EB;
+  --border-light:   #E5E7EB;
+  --shadow:         0 4px 20px rgba(0,0,0,0.08);
+  --shadow-md:      0 8px 40px rgba(0,0,0,0.12);
+  --shadow-lg:      0 20px 60px rgba(0,0,0,0.18);
+  --glow:           0 0 20px rgba(212,175,55,0.20);
+
+  /* Fonts */
+  --font-head:  'Playfair Display', Georgia, serif;
+  --font-body:  'Source Sans 3', Arial, sans-serif;
+  --font-mono:  'DM Mono', monospace;
+
+  /* Misc */
+  --sidebar-w:  180px;
+  --radius:     10px;
+  --radius-sm:  6px;
+  --trans:      all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ==========================================
+   GLOBAL RESET
+   ========================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { overflow-y: scroll; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font-body); cursor: pointer; border: none; outline: none; }
+input, select, textarea { font-family: var(--font-body); outline: none; }
+select { -webkit-appearance: none; appearance: none; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; }
+
+/* Global scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.35); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212,175,55,0.6); }
+
+/* ==========================================
+   UTILITY CLASSES
+   ========================================== */
+.hidden           { display: none !important; }
+.text-center      { text-align: center; }
+.text-right       { text-align: right; }
+.font-bold        { font-weight: 600; }
+.text-muted-cls   { color: var(--text-muted); }
+.main-content     { overflow: visible; }
+
+/* ==========================================
+   SINGLE PAGE APPLICATION STRUCTURE
+   ========================================== */
+.page { display: none; width: 100%; min-height: 100vh; }
+.page.active { display: block !important; }
+
+#loginPage        { display: none; }
+#loginPage.active { display: flex !important; }
+
+#overviewPage        { display: none; }
+#overviewPage.active { display: flex !important; flex-direction: column; }
+
+#mainLayout        { display: none; }
+#mainLayout.active { display: flex !important; min-height: 100vh; }
+
+/* ==========================================
+   DARK THEME – overview + login only
+   Main app (#mainLayout) keeps cream/white look
+   ========================================== */
+#overviewPage,
+#loginPage {
+  background: var(--dark-bg);
+  color: var(--text-light);
+}
+
+/* ── Material Template Loading Spinner (service type onchange) ── */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+#jo_templateLoadingIndicator {
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #D4AF37;
+    margin-top: 6px;
+}
